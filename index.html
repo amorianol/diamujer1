@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Día de la Mujer 💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --morado: #7B2FBE;
+    --morado-claro: #A855F7;
+    --rosa: #EC4899;
+    --rosa-claro: #F9A8D4;
+    --dorado: #F59E0B;
+    --dorado-claro: #FDE68A;
+    --crema: #FDF4FF;
+    --blanco: #FFFFFF;
+    --texto-oscuro: #1F0A2E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--crema);
+    color: var(--texto-oscuro);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 20px; height: 20px;
+    border: 2px solid var(--morado-claro);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, border-color 0.3s;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-dot {
+    width: 6px; height: 6px;
+    background: var(--rosa);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+  }
+
+  /* ======================== HERO ======================== */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1A0533 0%, #3B0764 40%, #6B21A8 70%, #9333EA 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    text-align: center; padding: 2rem;
+  }
+
+  .particles-container {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    animation: float-particle linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes float-particle {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.4; }
+    100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+  }
+
+  .hero-date {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(0.75rem, 2vw, 0.9rem);
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--rosa-claro);
+    opacity: 0;
+    animation: fade-up 0.8s ease 0.3s forwards;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 10vw, 8rem);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--blanco);
+    opacity: 0;
+    animation: fade-up 1s ease 0.6s forwards;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-title span {
+    background: linear-gradient(90deg, #F9A8D4, #FDE68A, #C084FC);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 3vw, 1.8rem);
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(255,255,255,0.8);
+    opacity: 0;
+    animation: fade-up 1s ease 1s forwards;
+    margin-bottom: 3rem;
+    max-width: 600px;
+  }
+
+  .hero-btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, var(--rosa), var(--morado-claro));
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 60px;
+    border: none;
+    cursor: none;
+    opacity: 0;
+    animation: fade-up 1s ease 1.4s forwards;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 8px 30px rgba(236,72,153,0.4);
+  }
+  .hero-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 15px 40px rgba(236,72,153,0.6);
+  }
+  .hero-btn::after {
+    content: '↓';
+    margin-left: 0.5rem;
+    display: inline-block;
+    animation: bounce 1.5s ease infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+  }
+
+  /* Floral decorations */
+  .hero-flower {
+    position: absolute;
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    opacity: 0;
+    animation: bloom 1s ease forwards;
+    pointer-events: none;
+  }
+
+  @keyframes bloom {
+    0% { transform: scale(0) rotate(0deg); opacity: 0; }
+    70% { transform: scale(1.2) rotate(10deg); opacity: 0.7; }
+    100% { transform: scale(1) rotate(0deg); opacity: 0.6; }
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ======================== RECONOCIMIENTO ======================== */
+  #reconocimiento {
+    padding: 6rem 2rem;
+    background: var(--crema);
+    text-align: center;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--morado);
+    margin-bottom: 1.2rem;
+    font-weight: 500;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    color: var(--texto-oscuro);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .section-desc {
+    font-size: 1.05rem;
+    color: #6B7280;
+    max-width: 550px;
+    margin: 0 auto 4rem;
+    line-height: 1.7;
+  }
+
+  .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .role-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem 1.5rem;
+    box-shadow: 0 4px 20px rgba(123,47,190,0.08);
+    border: 1px solid rgba(168,85,247,0.1);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    opacity: 0;
+    transform: translateY(40px);
+    cursor: none;
+    position: relative;
+    overflow: hidden;
+  }
+  .role-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--rosa), var(--morado-claro));
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+    transform-origin: left;
+  }
+  .role-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(123,47,190,0.15); }
+  .role-card:hover::before { transform: scaleX(1); }
+  .role-card.visible { opacity: 1; transform: translateY(0); transition: opacity 0.6s ease, transform 0.6s ease; }
+
+  .role-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+  .role-word {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--morado);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  .role-desc { font-size: 0.9rem; color: #9CA3AF; line-height: 1.5; }
+
+  /* ======================== FRASES ======================== */
+  #frases {
+    padding: 6rem 2rem;
+    background: linear-gradient(135deg, #3B0764, #6B21A8, #9333EA);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #frases .section-title { color: white; }
+  #frases .section-desc { color: rgba(255,255,255,0.7); }
+  #frases .section-tag { color: var(--rosa-claro); }
+
+  .frase-display {
+    max-width: 700px;
+    margin: 0 auto 3rem;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    backdrop-filter: blur(10px);
+    position: relative;
+    min-height: 160px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .frase-texto {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    font-weight: 600;
+    color: white;
+    line-height: 1.4;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .frase-texto.animating { opacity: 0; transform: scale(0.95); }
+
+  .frase-btn {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, var(--rosa), #EC4899);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: none;
+    border-radius: 50px;
+    cursor: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 8px 25px rgba(236,72,153,0.4);
+    letter-spacing: 0.05em;
+  }
+  .frase-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(236,72,153,0.5); }
+
+  .frases-mini {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;
+    max-width: 800px; margin: 3rem auto 0;
+  }
+  .frase-chip {
+    padding: 0.6rem 1.4rem;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50px;
+    color: rgba(255,255,255,0.8);
+    font-size: 0.85rem;
+    cursor: none;
+    transition: background 0.3s, transform 0.3s, color 0.3s;
+  }
+  .frase-chip:hover {
+    background: rgba(249,168,212,0.25);
+    color: white;
+    transform: scale(1.05);
+    border-color: rgba(249,168,212,0.5);
+  }
+
+  /* ======================== GALERIA ======================== */
+  #galeria {
+    padding: 6rem 2rem;
+    background: white;
+    text-align: center;
+  }
+
+  .galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .galeria-card {
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    cursor: none;
+    opacity: 0;
+    transform: translateY(30px) scale(0.97);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    aspect-ratio: 3/4;
+  }
+  .galeria-card.visible { opacity: 1; transform: translateY(0) scale(1); }
+
+  .galeria-bg {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 2rem;
+    position: relative;
+    transition: transform 0.5s ease;
+  }
+  .galeria-card:hover .galeria-bg { transform: scale(1.04); }
+
+  .galeria-emoji { font-size: 4rem; margin-bottom: 1rem; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.2)); }
+  .galeria-rol {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  }
+  .galeria-msg {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.85);
+    text-align: center;
+    line-height: 1.5;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.2);
+  }
+
+  /* ======================== MENSAJE ESPECIAL ======================== */
+  #mensaje {
+    padding: 8rem 2rem;
+    background: linear-gradient(135deg, #1A0533, #3B0764);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mensaje-content {
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .mensaje-quote {
+    font-size: 5rem;
+    color: var(--morado-claro);
+    opacity: 0.3;
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+    margin-bottom: -1rem;
+  }
+
+  .mensaje-texto {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.3rem, 3.5vw, 2rem);
+    color: rgba(255,255,255,0.95);
+    line-height: 1.8;
+    font-weight: 300;
+    font-style: italic;
+  }
+  .mensaje-texto strong { color: var(--rosa-claro); font-weight: 600; }
+
+  .mensaje-firma {
+    margin-top: 2.5rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+    color: rgba(249,168,212,0.6);
+    text-transform: uppercase;
+  }
+
+  /* ======================== PODER ======================== */
+  #poder {
+    padding: 6rem 2rem;
+    background: var(--crema);
+    text-align: center;
+  }
+
+  .poder-machine {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .poder-display {
+    background: linear-gradient(135deg, #1A0533, #3B0764);
+    border-radius: 24px;
+    padding: 3rem 2rem;
+    margin-bottom: 2rem;
+    min-height: 160px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    box-shadow: 0 20px 60px rgba(123,47,190,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+  .poder-display::before {
+    content: '✨';
+    position: absolute;
+    top: 1rem; left: 1.5rem;
+    font-size: 1.5rem;
+    opacity: 0.4;
+  }
+  .poder-display::after {
+    content: '✨';
+    position: absolute;
+    bottom: 1rem; right: 1.5rem;
+    font-size: 1.5rem;
+    opacity: 0.4;
+  }
+
+  .poder-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: rgba(249,168,212,0.6);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .poder-palabra {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    font-weight: 900;
+    background: linear-gradient(90deg, #F9A8D4, #FDE68A, #C084FC);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .poder-palabra.animating { opacity: 0; transform: scale(0.8) rotate(-5deg); }
+
+  .poder-btn {
+    width: 100%;
+    padding: 1.2rem;
+    background: linear-gradient(135deg, var(--morado), var(--morado-claro));
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    border: none;
+    border-radius: 16px;
+    cursor: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 8px 25px rgba(123,47,190,0.4);
+    letter-spacing: 0.05em;
+  }
+  .poder-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(123,47,190,0.5); }
+  .poder-btn:active { transform: scale(0.98); }
+
+  .poder-emojis {
+    display: flex; justify-content: center; gap: 1rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+  .poder-emoji-btn {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid rgba(168,85,247,0.2);
+    font-size: 1.8rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: none;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 15px rgba(123,47,190,0.1);
+  }
+  .poder-emoji-btn:hover {
+    transform: scale(1.2) rotate(10deg);
+    border-color: var(--morado-claro);
+    box-shadow: 0 8px 25px rgba(168,85,247,0.3);
+  }
+
+  /* ======================== DEDICATORIAS ======================== */
+  #dedicatorias {
+    padding: 6rem 2rem;
+    background: linear-gradient(180deg, #FDF4FF 0%, #F3E8FF 100%);
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .dedicatorias-track {
+    display: flex;
+    gap: 1.5rem;
+    animation: scroll-track 30s linear infinite;
+    width: max-content;
+    margin-bottom: 1.5rem;
+  }
+  .dedicatorias-track:nth-child(2) {
+    animation-direction: reverse;
+    animation-duration: 25s;
+  }
+
+  @keyframes scroll-track {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .dedicatoria-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    min-width: 280px;
+    box-shadow: 0 4px 20px rgba(123,47,190,0.08);
+    border: 1px solid rgba(168,85,247,0.1);
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  .dedicatoria-emoji { font-size: 1.5rem; margin-bottom: 0.8rem; display: block; }
+  .dedicatoria-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: var(--texto-oscuro);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* ======================== CIERRE ======================== */
+  #cierre {
+    padding: 8rem 2rem;
+    background: linear-gradient(135deg, #1A0533 0%, #6B21A8 50%, #EC4899 100%);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cierre-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 8vw, 6rem);
+    font-weight: 900;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .cierre-title.visible { opacity: 1; transform: translateY(0); }
+
+  .cierre-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: rgba(255,255,255,0.8);
+    max-width: 550px;
+    margin: 0 auto 3rem;
+    font-style: italic;
+    line-height: 1.7;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s;
+  }
+  .cierre-sub.visible { opacity: 1; transform: translateY(0); }
+
+  .confetti-container {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .confetti-piece {
+    position: absolute;
+    top: -20px;
+    width: 10px; height: 10px;
+    animation: confetti-fall linear infinite;
+    border-radius: 2px;
+    opacity: 0;
+  }
+  @keyframes confetti-fall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  .share-btn {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    padding: 1rem 2.5rem;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50px;
+    cursor: none;
+    transition: background 0.3s, transform 0.3s, border-color 0.3s;
+    letter-spacing: 0.05em;
+    backdrop-filter: blur(10px);
+  }
+  .share-btn:hover {
+    background: rgba(255,255,255,0.25);
+    border-color: rgba(255,255,255,0.5);
+    transform: translateY(-3px);
+  }
+
+  .cierre-firma {
+    margin-top: 4rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+  }
+
+  /* ======================== NAVEGACIÓN PUNTOS ======================== */
+  .nav-dots {
+    position: fixed;
+    right: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 0.8rem;
+    z-index: 100;
+  }
+  .nav-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(168,85,247,0.3);
+    border: 1.5px solid rgba(168,85,247,0.5);
+    cursor: none;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .nav-dot.active {
+    background: var(--morado-claro);
+    transform: scale(1.4);
+  }
+
+  /* ======================== TOAST ======================== */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: linear-gradient(135deg, var(--morado), var(--rosa));
+    color: white;
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    z-index: 1000;
+    transition: transform 0.4s ease;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ======================== RESPONSIVE ======================== */
+  @media (max-width: 600px) {
+    .roles-grid { grid-template-columns: repeat(2, 1fr); }
+    .galeria-grid { grid-template-columns: repeat(2, 1fr); }
+    .nav-dots { display: none; }
+    .dedicatorias-track { animation-duration: 20s; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- Navegación Puntos -->
+<nav class="nav-dots" id="navDots">
+  <div class="nav-dot active" data-section="hero"></div>
+  <div class="nav-dot" data-section="reconocimiento"></div>
+  <div class="nav-dot" data-section="frases"></div>
+  <div class="nav-dot" data-section="galeria"></div>
+  <div class="nav-dot" data-section="mensaje"></div>
+  <div class="nav-dot" data-section="poder"></div>
+  <div class="nav-dot" data-section="dedicatorias"></div>
+  <div class="nav-dot" data-section="cierre"></div>
+</nav>
+
+<!-- Toast -->
+<div class="toast" id="toast">💜 ¡Compartido!</div>
+
+<!-- ======================== HERO ======================== -->
+<section id="hero">
+  <div class="particles-container" id="particles"></div>
+
+  <!-- Flores decorativas -->
+  <span class="hero-flower" style="top:8%;left:5%;animation-delay:1.5s">🌸</span>
+  <span class="hero-flower" style="top:12%;right:8%;animation-delay:1.8s">🌺</span>
+  <span class="hero-flower" style="bottom:15%;left:8%;animation-delay:2.1s">✨</span>
+  <span class="hero-flower" style="bottom:20%;right:6%;animation-delay:2.4s">🌷</span>
+  <span class="hero-flower" style="top:30%;left:2%;animation-delay:2.7s;font-size:1.5rem">⭐</span>
+  <span class="hero-flower" style="top:40%;right:3%;animation-delay:3s;font-size:1.5rem">💫</span>
+  <span class="hero-flower" style="top:60%;left:15%;animation-delay:2s;font-size:1.2rem">🌟</span>
+  <span class="hero-flower" style="bottom:35%;right:15%;animation-delay:2.3s;font-size:1.2rem">🌸</span>
+
+  <p class="hero-date">8 de Marzo · Día Internacional de la Mujer</p>
+
+  <h1 class="hero-title">
+    Feliz Día<br>
+    <span>de la Mujer</span>
+  </h1>
+
+  <p class="hero-subtitle">
+    Hoy celebramos tu fuerza, tu esencia<br>y tu inspiración que transforma el mundo
+  </p>
+
+  <a href="#reconocimiento" class="hero-btn">Descubre tu homenaje</a>
+</section>
+
+<!-- ======================== RECONOCIMIENTO ======================== -->
+<section id="reconocimiento">
+  <p class="section-tag">✦ Reconocimiento ✦</p>
+  <h2 class="section-title">Eres todo esto y mucho más</h2>
+  <p class="section-desc">En cada rol, en cada momento, la mujer deja una huella imborrable en el mundo.</p>
+
+  <div class="roles-grid">
+    <div class="role-card">
+      <span class="role-icon">👑</span>
+      <span class="role-word">Valiente</span>
+      <span class="role-desc">Enfrenta cada desafío con determinación y corazón</span>
+    </div>
+    <div class="role-card">
+      <span class="role-icon">✨</span>
+      <span class="role-word">Brillante</span>
+      <span class="role-desc">Su inteligencia ilumina cada espacio que habita</span>
+    </div>
+    <div class="role-card">
+      <span class="role-icon">🌿</span>
+      <span class="role-word">Fuerte</span>
+      <span class="role-desc">Carga mundos enteros con gracia y fortaleza</span>
+    </div>
+    <div class="role-card">
+      <span class="role-icon">🌺</span>
+      <span class="role-word">Auténtica</span>
+      <span class="role-desc">Genuina, única e irrepetible en su esencia</span>
+    </div>
+    <div class="role-card">
+      <span class="role-icon">🔥</span>
+      <span class="role-word">Inspiradora</span>
+      <span class="role-desc">Su ejemplo enciende la llama en quienes la rodean</span>
+    </div>
+    <div class="role-card">
+      <span class="role-icon">🌍</span>
+      <span class="role-word">Transformadora</span>
+      <span class="role-desc">Agente de cambio que construye un mejor mañana</span>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== FRASES ======================== -->
+<section id="frases">
+  <p class="section-tag">✦ Frases de Poder ✦</p>
+  <h2 class="section-title">Palabras para ti</h2>
+  <p class="section-desc">Cada frase fue escrita pensando en ti.</p>
+
+  <div class="frase-display">
+    <p class="frase-texto" id="fraseTexto">"Tu voz tiene el poder de mover montañas"</p>
+  </div>
+
+  <button class="frase-btn" id="btnFrase">
+    <span>💜</span> Ver otra frase
+  </button>
+
+  <div class="frases-mini">
+    <span class="frase-chip">Tu historia importa</span>
+    <span class="frase-chip">Eres luz propia</span>
+    <span class="frase-chip">Sin límites</span>
+    <span class="frase-chip">Tu presencia deja huella</span>
+    <span class="frase-chip">Imparable</span>
+    <span class="frase-chip">Extraordinaria</span>
+  </div>
+</section>
+
+<!-- ======================== GALERIA ======================== -->
+<section id="galeria">
+  <p class="section-tag">✦ Diversidad ✦</p>
+  <h2 class="section-title">Mil formas de ser mujer</h2>
+  <p class="section-desc">En cada camino, en cada sueño, la mujer es protagonista.</p>
+
+  <div class="galeria-grid">
+    <div class="galeria-card">
+      <div class="galeria-bg" style="background: linear-gradient(135deg, #7B2FBE, #A855F7);">
+        <span class="galeria-emoji">👩‍💻</span>
+        <span class="galeria-rol">La Innovadora</span>
+        <span class="galeria-msg">Transforma ideas en realidad con tecnología y creatividad</span>
+      </div>
+    </div>
+    <div class="galeria-card">
+      <div class="galeria-bg" style="background: linear-gradient(135deg, #EC4899, #F97316);">
+        <span class="galeria-emoji">👩‍🎨</span>
+        <span class="galeria-rol">La Creadora</span>
+        <span class="galeria-msg">Da vida al arte y convierte el mundo en algo más bello</span>
+      </div>
+    </div>
+    <div class="galeria-card">
+      <div class="galeria-bg" style="background: linear-gradient(135deg, #059669, #10B981);">
+        <span class="galeria-emoji">👩‍⚕️</span>
+        <span class="galeria-rol">La Cuidadora</span>
+        <span class="galeria-msg">Su vocación de servicio sana cuerpos y almas</span>
+      </div>
+    </div>
+    <div class="galeria-card">
+      <div class="galeria-bg" style="background: linear-gradient(135deg, #DC2626, #F59E0B);">
+        <span class="galeria-emoji">👩‍🏫</span>
+        <span class="galeria-rol">La Maestra</span>
+        <span class="galeria-msg">Siembra conocimiento y cosecha generaciones brillantes</span>
+      </div>
+    </div>
+    <div class="galeria-card">
+      <div class="galeria-bg" style="background: linear-gradient(135deg, #1D4ED8, #7C3AED);">
+        <span class="galeria-emoji">👩‍💼</span>
+        <span class="galeria-rol">La Líder</span>
+        <span class="galeria-msg">Dirige con visión, empatía y determinación</span>
+      </div>
+    </div>
+    <div class="galeria-card">
+      <div class="galeria-bg" style="background: linear-gradient(135deg, #BE185D, #9333EA);">
+        <span class="galeria-emoji">🤱</span>
+        <span class="galeria-rol">La Madre</span>
+        <span class="galeria-msg">Su amor incondicional es la fuerza más grande del universo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== MENSAJE ESPECIAL ======================== -->
+<section id="mensaje">
+  <div class="mensaje-content">
+    <div class="mensaje-quote">"</div>
+    <p class="mensaje-texto">
+      Hoy no solo celebramos una fecha.<br>
+      Celebramos tu historia, tus batallas, tus logros,<br>
+      <strong>tu luz</strong> y todo lo que representas.<br><br>
+      Cada cicatriz tuya es una medalla.<br>
+      Cada paso que diste, un legado.
+    </p>
+    <p class="mensaje-firma">— Con admiración y gratitud</p>
+  </div>
+</section>
+
+<!-- ======================== PODER ======================== -->
+<section id="poder">
+  <p class="section-tag">✦ Tu Palabra de Poder ✦</p>
+  <h2 class="section-title">Descubre quién eres hoy</h2>
+  <p class="section-desc">Presiona el botón y el universo te enviará un mensaje especial.</p>
+
+  <div class="poder-machine">
+    <div class="poder-display">
+      <span class="poder-label">Tu palabra de hoy es</span>
+      <div class="poder-palabra" id="poderPalabra">IMPARABLE</div>
+    </div>
+    <button class="poder-btn" id="btnPoder">✨ Revelar mi palabra de poder</button>
+
+    <div class="poder-emojis">
+      <button class="poder-emoji-btn" data-word="PODEROSA">💜</button>
+      <button class="poder-emoji-btn" data-word="BRILLANTE">⭐</button>
+      <button class="poder-emoji-btn" data-word="ÚNICA">🌸</button>
+      <button class="poder-emoji-btn" data-word="VALIENTE">🔥</button>
+      <button class="poder-emoji-btn" data-word="MÁGICA">✨</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== DEDICATORIAS ======================== -->
+<section id="dedicatorias">
+  <p class="section-tag">✦ Para Ti ✦</p>
+  <h2 class="section-title" style="margin-bottom:0.5rem">Nuestros mensajes</h2>
+  <p class="section-desc">Palabras que nacen del corazón.</p>
+
+  <div style="overflow:hidden; margin: 0 -2rem;">
+    <div class="dedicatorias-track" id="track1">
+      <div class="dedicatoria-card"><span class="dedicatoria-emoji">💜</span><p class="dedicatoria-text">"Gracias por tu fuerza silenciosa que mueve el mundo sin hacer ruido"</p></div>
+      <div class="dedicatoria-card"><span class="dedicatoria-emoji">🌸</span><p class="dedicatoria-text">"Eres la razón por la que el mañana es más hermoso"</p></div>
+      <div class="dedicatoria-card"><span class="dedicatoria-emoji">✨</span><p class="dedicatoria-text">"Tu valentía inspira a quienes apenas están comenzando"</p></div>
+      <div class="dedicatoria-card"><span class="dedicatoria-emoji">🌺</span><p class="dedicatoria-text">"Gracias por construir, cuidar, liderar y transformar"</p></div>
+      <div class="dedicatoria-card"><span class="dedicatoria-emoji">💫</span><p class="dedicatoria-text">"Tu presencia en el mundo es un regalo que nunca expira"</p></div>
+      <div class="dedicatoria-card"><span class="dedicatoria-emoji">🌷</span><p class="dedicatoria-text">"Hoy te celebramos a ti, que nunca dejas de intentarlo"</p></div>
+      <!-- Duplicado para loop infinito -->
+      <div class="dedicatoria-card"><span class="dedicatoria-emoji">💜</span><p class="dedicatoria-text">"Gracias por tu fuerza silenciosa que mueve el mundo sin hacer ruido"</p></div>
+      <div class="dedicatoria-card"><span class="dedicatoria-emoji">🌸</span><p class="dedicatoria-text">"Eres la razón por la que el mañana es más hermoso"</p></div>
+      <div class="dedicatoria-card"><span class="dedicatoria-emoji">✨</span><p class="dedicatoria-text">"Tu valentía inspira a quienes apenas están comenzando"</p></div>
+      <div class="dedicatoria-card"><span class="dedicatoria-emoji">🌺</span><p class="dedicatoria-text">"Gracias por construir, cuidar, liderar y transformar"</p></div>
+      <div class="dedicatoria-card"><span class="dedicatoria-emoji">💫</span><p class="dedicatoria-text">"Tu presencia en el mundo es un regalo que nunca expira"</p></div>
+      <div class="dedicatoria-card"><span class="dedicatoria-emoji">🌷</span><p class="dedicatoria-text">"Hoy te celebramos a ti, que nunca dejas de intentarlo"</p></div>
+    </div>
+
+    <div class="dedicatorias-track" id="track2">
+      <div class="dedicatoria-card"><span class="dedicatoria-emoji">⭐</span><p class="dedicatoria-text">"En cada decisión difícil, demostraste que eres capaz"</p></div>
+      <div class="dedicatoria-card"><span class="dedicatoria-emoji">🔥</span><p class="dedicatoria-text">"Tu luz no necesita permiso para brillar"</p></div>
+      <div class="dedicatoria-card"><span class="dedicatoria-emoji">🌟</span><p class="dedicatoria-text">"Que nunca dejes de creer en todo lo que eres"</p></div>
+      <div class="dedicatoria-card"><span class="dedicatoria-emoji">🌸</span><p class="dedicatoria-text">"Eres fuerza, eres gracia, eres revolución"</p></div>
+      <div class="dedicatoria-card"><span class="dedicatoria-emoji">💎</span><p class="dedicatoria-text">"El mundo es mejor con tu existencia en él"</p></div>
+      <div class="dedicatoria-card"><span class="dedicatoria-emoji">🦋</span><p class="dedicatoria-text">"Gracias por inspirar con tu ejemplo cada día"</p></div>
+      <!-- Duplicado -->
+      <div class="dedicatoria-card"><span class="dedicatoria-emoji">⭐</span><p class="dedicatoria-text">"En cada decisión difícil, demostraste que eres capaz"</p></div>
+      <div class="dedicatoria-card"><span class="dedicatoria-emoji">🔥</span><p class="dedicatoria-text">"Tu luz no necesita permiso para brillar"</p></div>
+      <div class="dedicatoria-card"><span class="dedicatoria-emoji">🌟</span><p class="dedicatoria-text">"Que nunca dejes de creer en todo lo que eres"</p></div>
+      <div class="dedicatoria-card"><span class="dedicatoria-emoji">🌸</span><p class="dedicatoria-text">"Eres fuerza, eres gracia, eres revolución"</p></div>
+      <div class="dedicatoria-card"><span class="dedicatoria-emoji">💎</span><p class="dedicatoria-text">"El mundo es mejor con tu existencia en él"</p></div>
+      <div class="dedicatoria-card"><span class="dedicatoria-emoji">🦋</span><p class="dedicatoria-text">"Gracias por inspirar con tu ejemplo cada día"</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== CIERRE ======================== -->
+<section id="cierre">
+  <div class="confetti-container" id="confetti"></div>
+
+  <h2 class="cierre-title" id="cierreTitle">
+    Feliz Día<br>de la Mujer 💜
+  </h2>
+
+  <p class="cierre-sub" id="cierreSub">
+    "Que nunca dejes de creer en tu fuerza, tu valor y tu capacidad de transformar el mundo."
+  </p>
+
+  <button class="share-btn" onclick="compartir()">
+    🌸 Compartir este homenaje
+  </button>
+
+  <p class="cierre-firma">Con amor · 8 de Marzo · Siempre</p>
+</section>
+
+<script>
+  // ======================== CURSOR PERSONALIZADO ========================
+  const cursor = document.getElementById('cursor');
+  const cursorDot = document.getElementById('cursorDot');
+  let mouseX = 0, mouseY = 0;
+  let dotX = 0, dotY = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    cursorDot.style.left = mouseX + 'px';
+    cursorDot.style.top = mouseY + 'px';
+  });
+
+  function animateCursor() {
+    dotX += (mouseX - dotX) * 0.12;
+    dotY += (mouseY - dotY) * 0.12;
+    cursor.style.left = dotX + 'px';
+    cursor.style.top = dotY + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  document.querySelectorAll('button, a, .role-card, .galeria-card, .frase-chip, .poder-emoji-btn').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.style.transform = 'translate(-50%,-50%) scale(2)');
+    el.addEventListener('mouseleave', () => cursor.style.transform = 'translate(-50%,-50%) scale(1)');
+  });
+
+  // ======================== PARTÍCULAS HERO ========================
+  function createParticles() {
+    const container = document.getElementById('particles');
+    const colors = ['#F9A8D4','#C084FC','#FDE68A','#A78BFA','#F472B6','#E879F9'];
+    const shapes = ['🌸','✨','⭐','💫','🌺','💜','🌷'];
+
+    for (let i = 0; i < 25; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+
+      if (Math.random() > 0.5) {
+        p.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+        p.style.fontSize = (Math.random() * 18 + 10) + 'px';
+        p.style.background = 'transparent';
+      } else {
+        const size = Math.random() * 8 + 4;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      }
+
+      p.style.left = Math.random() * 100 + '%';
+      const duration = Math.random() * 15 + 10;
+      const delay = Math.random() * 15;
+      p.style.animationDuration = duration + 's';
+      p.style.animationDelay = delay + 's';
+      container.appendChild(p);
+    }
+  }
+  createParticles();
+
+  // ======================== FRASES ========================
+  const frases = [
+    '"Tu voz tiene el poder de mover montañas"',
+    '"Tu esfuerzo transforma el mundo cada día"',
+    '"Tu historia inspira a las que vienen detrás"',
+    '"Tu presencia deja una huella que nunca se borra"',
+    '"Eres exactamente lo que el mundo necesitaba"',
+    '"Tu valentía es más grande de lo que imaginas"',
+    '"Nada puede detener tu luz interior"',
+    '"Cada logro tuyo es una victoria de todas"',
+    '"Tu esencia es única, irreemplazable y necesaria"',
+    '"El mundo avanza porque tú no te rindes"'
+  ];
+  let fraseIndex = 0;
+
+  document.getElementById('btnFrase').addEventListener('click', () => {
+    const el = document.getElementById('fraseTexto');
+    el.classList.add('animating');
+    setTimeout(() => {
+      fraseIndex = (fraseIndex + 1) % frases.length;
+      el.textContent = frases[fraseIndex];
+      el.classList.remove('animating');
+    }, 350);
+  });
+
+  // ======================== PALABRA DE PODER ========================
+  const palabras = [
+    'IMPARABLE','PODEROSA','BRILLANTE','ÚNICA',
+    'VALIENTE','ADMIRABLE','INCANSABLE','MÁGICA',
+    'EXTRAORDINARIA','LUMINOSA','INFINITA','SOÑADORA',
+    'INCREÍBLE','AUDAZ','RADIANTE','VISIONARIA'
+  ];
+  let poderIndex = 0;
+
+  document.getElementById('btnPoder').addEventListener('click', () => {
+    const el = document.getElementById('poderPalabra');
+    el.classList.add('animating');
+    setTimeout(() => {
+      poderIndex = Math.floor(Math.random() * palabras.length);
+      el.textContent = palabras[poderIndex];
+      el.classList.remove('animating');
+    }, 300);
+  });
+
+  document.querySelectorAll('.poder-emoji-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const el = document.getElementById('poderPalabra');
+      el.classList.add('animating');
+      setTimeout(() => {
+        el.textContent = btn.dataset.word;
+        el.classList.remove('animating');
+      }, 300);
+    });
+  });
+
+  // ======================== CONFETTI ========================
+  function createConfetti() {
+    const container = document.getElementById('confetti');
+    const colors = ['#F9A8D4','#C084FC','#FDE68A','#A78BFA','#F472B6','#6EE7B7','#60A5FA'];
+
+    for (let i = 0; i < 50; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti-piece';
+      c.style.left = Math.random() * 100 + '%';
+      c.style.background = colors[Math.floor(Math.random() * colors.length)];
+      c.style.width = (Math.random() * 10 + 5) + 'px';
+      c.style.height = (Math.random() * 10 + 5) + 'px';
+      c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      const duration = Math.random() * 4 + 3;
+      const delay = Math.random() * 5;
+      c.style.animationDuration = duration + 's';
+      c.style.animationDelay = delay + 's';
+      container.appendChild(c);
+    }
+  }
+  createConfetti();
+
+  // ======================== SCROLL ANIMATIONS ========================
+  const observerOptions = { threshold: 0.15, rootMargin: '0px 0px -50px 0px' };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const delay = entry.target.dataset.delay || 0;
+        setTimeout(() => entry.target.classList.add('visible'), delay * 100);
+      }
+    });
+  }, observerOptions);
+
+  // Role cards con delay escalonado
+  document.querySelectorAll('.role-card').forEach((el, i) => {
+    el.dataset.delay = i;
+    observer.observe(el);
+  });
+
+  // Galería cards
+  document.querySelectorAll('.galeria-card').forEach((el, i) => {
+    el.dataset.delay = i;
+    observer.observe(el);
+  });
+
+  // Cierre
+  const cierreObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        document.getElementById('cierreTitle').classList.add('visible');
+        document.getElementById('cierreSub').classList.add('visible');
+      }
+    });
+  }, { threshold: 0.2 });
+  cierreObs.observe(document.getElementById('cierre'));
+
+  // ======================== NAVEGACIÓN PUNTOS ========================
+  const sections = ['hero','reconocimiento','frases','galeria','mensaje','poder','dedicatorias','cierre'];
+  const dots = document.querySelectorAll('.nav-dot');
+
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const idx = sections.indexOf(entry.target.id);
+        dots.forEach(d => d.classList.remove('active'));
+        if (idx >= 0) dots[idx].classList.add('active');
+      }
+    });
+  }, { threshold: 0.5 });
+
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) sectionObserver.observe(el);
+  });
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      document.getElementById(sections[i]).scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // ======================== COMPARTIR ========================
+  function compartir() {
+    if (navigator.share) {
+      navigator.share({
+        title: '💜 Feliz Día de la Mujer',
+        text: '¡Hoy celebramos a todas las mujeres! 🌸✨',
+        url: window.location.href
+      }).catch(() => {});
+    } else {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+      });
+    }
+  }
+
+  // ======================== SCROLL SUAVE EN HERO ========================
+  document.querySelector('.hero-btn').addEventListener('click', (e) => {
+    e.preventDefault();
+    document.getElementById('reconocimiento').scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>
